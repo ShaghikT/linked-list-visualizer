@@ -187,6 +187,10 @@ public final class MainWindow extends JFrame {
             playback.showMessage(problem);
             return null;
         }
+        // Numbers are stored in their shortest form, so 07, +7 and 7 are the same value.
+        if (value.matches("[+-]?\\d+(\\.\\d+)?")) {
+            return new java.math.BigDecimal(value).stripTrailingZeros().toPlainString();
+        }
         return value;
     }
 
